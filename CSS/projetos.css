@@ -1,0 +1,173 @@
+.pj img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cols {
+    display: grid;
+}
+
+.c3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.c2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.txt {
+    padding: 64px 0 64px;
+    background: #fff;
+    color: var(--black);
+}
+
+.txt .in {
+    width: min(1000px, calc(100% - 40px));
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.65;
+    text-align: left;
+}
+
+.txt .yr {
+    margin: 0 0 20px;
+    font-size: 12px;
+}
+
+.txt h1 {
+    margin: 0 0 26px;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.txt .l {
+    margin: 0 0 4px;
+    font-size: 11px;
+}
+
+.txt p {
+    margin: 0 0 20px;
+}
+
+.txt .in > p:last-child {
+    margin-bottom: 0;
+}
+
+.more {
+    margin-top: 132px;
+    color: var(--cream);
+}
+
+.more-h {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.more-h h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.all {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color .2s;
+}
+
+.all:hover,
+.all:focus-visible {
+    color: var(--red);
+}
+
+.all svg {
+    width: 21px;
+    height: 21px;
+    flex: none;
+}
+
+.more-g {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    overflow: visible;
+}
+
+body.dark .more-h h2,
+body.dark .all {
+    color: var(--cream);
+}
+
+body.dark .all:hover,
+body.dark .all:focus-visible {
+    color: var(--red);
+}
+
+.txt.top {
+    padding-bottom: 12px;
+}
+
+.cap {
+    margin: 0;
+    padding: 24px 0 24px;
+    background: #fff;
+    color: var(--black);
+    font-size: 16px;
+    text-align: center;
+}
+
+@media (max-width: 1024px) {
+    .txt .in {
+        margin: 0 auto;
+        padding: 0 32px;
+    }
+}
+
+.more-g > .card {
+    width: 100%;
+    min-width: 0;
+    flex: initial;
+    touch-action: auto;
+}
+
+@media (max-width: 900px) {
+    .more-g {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .more-g::-webkit-scrollbar {
+        display: none;
+    }
+
+    .more-g > .card {
+        flex: 0 0 calc(50% - 6px);
+        min-width: calc(50% - 6px);
+        scroll-snap-align: start;
+        touch-action: pan-x pan-y pinch-zoom;
+    }
+}
+
+@media (max-width: 640px) {
+    .more-g > .card {
+        flex: 0 0 85%;
+        min-width: 85%;
+    }
+}

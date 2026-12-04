@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="IMAGENS/FAVICON.svg">
+<title>LOPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/style.css">
+<link rel="stylesheet" href="CSS/cards-touch.css">
+<script src="JS/cards-touch.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="logo" href="index.html" aria-label="LOPS"><img src="IMAGENS/LOPS.svg" alt="LOPS"></a>
+  <nav aria-label="Principal">
+   <a href="#servicos">Serviços</a>
+   <a href="#contato">Contato</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <div class="wrap">
+  <section class="grid" aria-label="Projetos">
+   <a class="card hero full" href="lops.html" style="--pos:50% 50%">
+    <img src="IMAGENS/CARTÃO CONTAINER 1.png" alt="LOPS" draggable="false">
+    <div class="ov"><b>LOPS</b><span class="chips"><span>Marca pessoal</span><span class="t">Identidade visual</span></span></div>
+   </a>
+   <a class="card half" href="denilson.html" style="--pos:50% 40%">
+    <img src="IMAGENS/DENILSON CONTAINER 2.png" alt="DENILSON" draggable="false">
+    <div class="ov"><b>DENILSON</b><span class="chips"><span>Barbearia</span><span class="t">Identidade visual</span></span></div>
+   </a>
+   <a class="card half" href="contabilidade.html" style="--pos:50% 50%">
+    <img src="IMAGENS/CONTABILIDADE CONTAINER 3.png" alt="CONTABILIDADE" draggable="false">
+    <div class="ov"><b>CONTABILIDADE</b><span class="chips"><span class="t">Social media</span></span></div>
+   </a>
+   <a class="card hero full" href="nexsure.html" style="--pos:50% 78%">
+    <img src="IMAGENS/NEXSURE CONTAINER 4.png" alt="NEXSURE" draggable="false">
+    <div class="ov"><b>NEXSURE</b><span class="chips"><span>Corretora de Seguros</span><span class="t">Identidade visual</span></span></div>
+   </a>
+  </section>
+ </div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="f area" id="contato">
+   <a class="btn" href="https://wa.me/5514996197507">Vamos conversar</a>
+   <div class="links">
+    <a href="https://www.behance.net/LOPSDESIGN"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 20 4M7 4h13v13"/></svg>Behance</a>
+    <a href="https://www.linkedin.com/in/lopsdesign/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 20 4M7 4h13v13"/></svg>LinkedIn</a>
+    <a href="https://wa.me/5514996197507"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 20 4M7 4h13v13"/></svg>WhatsApp</a>
+   </div>
+   <div class="links">
+    <a href="mailto:contato@lopsdesign.com.br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 20 4M7 4h13v13"/></svg>contato@lopsdesign.com.br</a>
+    <a href="tel:+5514996197507"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20 20 4M7 4h13v13"/></svg>+55 14 99619-7507</a>
+   </div>
+  </div>
+
+  <div class="f row2">
+   <p class="tag area" id="sobre">Pensa, repensa<br>e resolve.</p>
+   <p class="info area" id="servicos">Identidade visual<br>Social media<br>& Branding</p>
+   <p class="info">Todos direitos<br>reservados<br><span class="copyright">©︎</span> 2026</p>
+  </div>
+
+  <div class="big">
+   <a href="index.html" aria-label="Voltar para a página inicial"><img src="IMAGENS/LOPS.svg" alt="LOPS"></a>
+  </div>
+ </div>
+</footer>
+
+<script>
+(function() {
+    var hdr = document.querySelector('header');
+    var links = document.querySelectorAll('nav a');
+    var foot = document.querySelector('footer');
+
+    var areas = {
+        sobre: document.getElementById('sobre'),
+        servicos: document.getElementById('servicos'),
+        contato: document.getElementById('contato')
+    };
+
+    function mark(id) {
+        Object.keys(areas).forEach(function(k) {
+            areas[k].classList.toggle('mark', k === id);
+        });
+
+        links.forEach(function(a) {
+            var on = a.getAttribute('href') === '#' + id;
+
+            a.classList.toggle('on', on);
+
+            if (on) {
+                a.setAttribute('aria-current', 'true');
+            } else {
+                a.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    document.addEventListener('click', function(e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+
+        if (a && !e.defaultPrevented) {
+            var id = a.getAttribute('href').slice(1);
+            if (areas[id]) mark(id);
+        }
+    });
+
+    window.addEventListener('hashchange', function() {
+        var id = location.hash.slice(1);
+        if (areas[id]) mark(id);
+    });
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function(en) {
+            if (!en[0].isIntersecting) mark('');
+        }).observe(foot);
+    }
+
+    var last = Math.max(0, window.scrollY);
+    var tick = false;
+
+    function upd() {
+        var y = Math.max(0, window.scrollY);
+        var d = y - last;
+        tick = false;
+
+        if (y <= 8) {
+            hdr.classList.remove('hide');
+            last = y;
+            return;
+        }
+
+        if (Math.abs(d) < 4) return;
+
+        hdr.classList.toggle('hide', d > 0 && y > 96);
+        last = y;
+    }
+
+    window.addEventListener('scroll', function() {
+        if (!tick) {
+            tick = true;
+            requestAnimationFrame(upd);
+        }
+    }, { passive: true });
+
+    hdr.addEventListener('focusin', function() {
+        hdr.classList.remove('hide');
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+@media (hover: none) and (pointer: coarse) {
+    .card {
+        touch-action: pan-y pinch-zoom;
+    }
+
+    .card:hover:not(.on):not(:focus-visible) .ov {
+        opacity: 0;
+    }
+
+    .card:hover:not(.on):not(:focus-visible) .ov b,
+    .card:hover:not(.on):not(:focus-visible) .chips {
+        transform: translateY(14px);
+    }
+}
